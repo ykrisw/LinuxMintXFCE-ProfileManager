@@ -1,0 +1,54 @@
+LinuxMintXFCE ProfileManager 1.0.0
+
+Version 1.0.0 incorporates the accepted Preview 20 implementation. Historical development notes below document capabilities and safety limitations; they are not separate distributed versions.
+
+Preview 4: experimental expanded service catalog; only installed loaded units with start/stop capabilities and stable states are displayed. Runtime changes only. Dependency checks may refuse operations. Wi-Fi and Bluetooth radio control, single managed Ethernet connection control (not physical NIC power), APT timer control (not all Mint update automation). No power-profiles-daemon disable, no arbitrary units or template instances. Test locally; do not disconnect a gateway.
+
+Preview 4: preserve LAN identity during activation/rollback, numeric NetworkManager state, distinguish absent weak dependencies from hard requirements, and reject mixed service groups before changes. Connectivity shutdowns are last. Scrollbar 21px. Still requires local real-system validation.
+
+Preview 5: all profile activations use the same PolicyKit helper and system-wide activation lock. An energy-only profile now requests the same single administrator authorization as a profile with service or connectivity settings.
+
+Preview 6: the BRLTTY entry can start when its optional systemd-udev-settle oneshot is inactive. systemd schedules that dependency as part of the BRLTTY start job.
+
+Preview 7: evaluate systemd start conditions and assertions during discovery and activation planning. An inactive service with unmet conditions is hidden. To remove an unavailable setting from a saved profile, use the profile editor button and save your changes.
+
+Preview 8: an inactive IIO Sensor Proxy requires a device tagged by udev as a supported sensor. The service becomes discoverable when udev detects such a device.
+
+Preview 9: inactive IPP-over-USB printing and Apple USB support are offered only when udev detects a compatible device. All hardware checks run during discovery and before starting a service.
+
+Preview 10: the application preserves profile settings for missing services and services with confirmed unmet start conditions or absent devices. Activation reports them as skipped. Connection errors and failed operations still abort activation. A partially applied profile is marked in the main window.
+
+Preview 11: when stopping a service, the activation helper can proceed past a dependent explicitly scheduled to stop after confirming it is already inactive. This keeps the runtime check consistent with the validated stop order when CUPS discovery and Avahi are stopped together.
+
+Preview 12: stop the Avahi activation socket before its daemon. If systemd cancels that job, wait for stable unit states and retry once if necessary. Rollback waits briefly for units in transition before verifying restoration.
+
+Preview 13: checks that a keyboard and pointing device will remain available before turning Bluetooth off. A touchscreen counts as a pointing device. When Bluetooth input devices are connected, the activation helper confirms activity from the independent devices before applying changes. Input events are not stored.
+
+Preview 14: adds startup recovery for registered USB port blocks. It restores
+these ports before login when a built-in keyboard or built-in touch control
+(touchpad or touchscreen) is missing. This version does not add USB settings
+to the profile editor or create USB port blocks.
+
+Preview 15: optionally protect profile activation in the window and system
+tray with a profile password. Turning off protection requires the same
+password. The verifier is salted and stored in the current user's
+configuration. System administrator authorization is still required.
+
+Preview 16 adds a profile switch for new USB connections. Turning it off
+does not disconnect existing devices. Turning it on allows new connections
+again. Reconnect a device that was plugged in while connections were blocked.
+USB is automatically restored if it is needed for essential input.
+
+Preview 17 prevents Avahi from being restarted while a profile has it turned
+off. The setting survives reboot and is released when a profile turns Avahi on.
+
+Preview 18 saves displayed, manageable settings even when their switches
+were not changed. Existing profiles retain their saved settings until
+they are saved again. Check Profile shows settings missing from a profile.
+
+Preview 19 keeps the window responsive while checking or applying profiles.
+A systemd service reaching its requested state during activation is no
+longer reported as a failed change.
+
+Preview 20 opens the window while the service catalogue loads and reuses
+the existing controls when selecting profiles.
