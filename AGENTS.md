@@ -5,7 +5,7 @@
 - Licencja: MIT.
 - Docelowy system: Linux Mint XFCE.
 - Rozmowy i raporty po polsku, interfejs aplikacji PL/EN.
-- Pracuj wyłącznie w gałęzi develop.
+- Gałąź main jest główną wersją projektu. Dalsze zmiany przygotowuj na osobnych gałęziach i zgłaszaj przez Pull Request.
 - Nie rozpoczynaj projektu od nowa.
 - Zachowuj wszystkie zaakceptowane funkcje i wygląd aplikacji.
 - Przed zmianami analizuj istniejący kod.

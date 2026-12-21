@@ -1,4 +1,4 @@
-# Development preview
+# Development and build instructions
 
 The development baseline was imported from the original Preview 4 installer
 `Linux-Mint-XFCE-Profile-Manager_0.1.0-preview4_all.deb`.
@@ -9,7 +9,7 @@ From a clean checkout of the desired commit, build the DEB and run the
 automated tests from the repository root:
 
 ```sh
-./packaging/build-deb.sh /tmp/Linux-Mint-XFCE-Profile-Manager_0.1.0-preview20_all.deb
+./packaging/build-deb.sh /tmp/LinuxMintXFCE-ProfileManager_1.0.0_all.deb
 python3 -B -m unittest discover -s tests
 ```
 

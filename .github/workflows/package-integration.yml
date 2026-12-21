@@ -2,7 +2,10 @@ name: Package integration
 
 on:
   push:
-    branches: [develop]
+    branches: [develop, main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -109,6 +112,22 @@ jobs:
           request="$(python3 -c 'import json,sys; print(json.dumps({"power":sys.argv[1],"services":{"rsync.service":True,"colord.service":True}}))' "$mode")"
           sudo /usr/lib/linux-mint-xfce-profile-manager/activate-helper "$request"
           systemctl is-active rsync.service colord.service
+
+      - name: Prepare verified DEB
+        run: |
+          mkdir -p "${RUNNER_TEMP}/release"
+          version="$(dpkg-deb -f "${RUNNER_TEMP}/profile-manager.deb" Version)"
+          file="LinuxMintXFCE-ProfileManager_${version}_all.deb"
+          cp "${RUNNER_TEMP}/profile-manager.deb" "${RUNNER_TEMP}/release/$file"
+          cd "${RUNNER_TEMP}/release"
+          sha256sum "$file" > "$file.sha256"
+
+      - name: Upload verified DEB
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: profile-manager-deb
+          path: ${{ runner.temp }}/release/
+          if-no-files-found: error
 
       - name: Show service diagnostics on failure
         if: failure()
